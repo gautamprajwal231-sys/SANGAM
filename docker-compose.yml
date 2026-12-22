@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: trihub
+      POSTGRES_USER: trihub
+      POSTGRES_PASSWORD: trihub_local_only_change_me
+    volumes:
+      - trihub_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trihub -d trihub"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 10000
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:10000}
+      DATABASE_URL: postgresql://trihub:trihub_local_only_change_me@db:5432/trihub
+      SUPABASE_URL: ${SUPABASE_URL:?Set SUPABASE_URL in .env}
+      SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY:?Set SUPABASE_ANON_KEY in .env}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    ports:
+      - "10000:10000"
+
+volumes:
+  trihub_postgres_data:

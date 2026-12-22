@@ -1,0 +1,27 @@
+TRIHUB WORKSPACE — START HERE
+
+This ZIP contains the complete source project plus a Render deployment setup.
+
+PUBLISH IT
+1. Extract this ZIP on your computer.
+2. Create a new repository on GitHub.
+3. Upload every extracted file and folder to the repository root. Keep Dockerfile and render.yaml at the top level.
+4. Open Render and choose New > Blueprint.
+5. Connect GitHub and select your new repository.
+6. When asked for environment values, enter your Supabase Project URL and Supabase anon/public key.
+7. Apply the Blueprint. After deployment, open the Render URL.
+8. Add that URL in Supabase Authentication > URL Configuration (Site URL and Redirect URLs).
+9. Enable email confirmation and configure SMTP in Supabase before testing real registrations.
+
+IMPORTANT
+- The ZIP is not itself a hosted website. Render deploys the repository containing these files; it does not publish a full-stack Node/Postgres app by simply opening the ZIP.
+- The supplied Render Blueprint uses free preview resources. Render's free Postgres databases expire after 30 days. Upgrade or replace the database plan before keeping important long-term project records.
+- Never upload .env files, database passwords, Supabase service-role keys, or OAuth secrets to GitHub.
+- GitHub OAuth, Google OAuth, and email delivery require provider configuration in Supabase.
+
+See PUBLISH-ON-RENDER.md for full setup instructions and docker-compose.yml for local Docker use.
+
+INCLUDED ADDITIONAL ZIP
+- The separately uploaded ZIP is included at included-source/trihub-uploaded-source.zip.
+- Its extracted source is in included-source/source/.
+- The deployable full-stack application is at this ZIP's root. Keep included-source separate when uploading to Render.
